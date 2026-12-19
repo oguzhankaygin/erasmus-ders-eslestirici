@@ -1,0 +1,64 @@
+:root{color-scheme:light;--bg:#f6f7f3;--paper:#fff;--ink:#162f2c;--muted:#526663;--line:#ccd6d1;--green:#12594f;--on:#fff;--soft:#e3f2e9;--warn:#903809;--focus:#3756cd}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111b1a;--paper:#1a2826;--ink:#f1f6f2;--muted:#bbc9c3;--line:#465854;--green:#a3e6ca;--on:#12332b;--soft:#263d36;--warn:#ffbf8f;--focus:#98b5ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header,section,dialog{background:var(--paper);border:1px solid var(--line)}
+header{border-width:0 0 1px}
+main,header .bar{width:min(1120px,92%);margin:auto}
+header .bar{padding:14px 0}
+.bar,strong,label,.actions,summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{justify-content:space-between}
+header strong{font-size:1.1rem;letter-spacing:-.03em}
+.controls,footer,small,.hint{color:var(--muted);font-size:.9rem}
+.controls{margin:10px 0}
+.intro{margin:22px 0 26px}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(1.85rem,4vw,2.8rem);line-height:1.14;letter-spacing:-.045em}
+h2{font-size:1.24rem;letter-spacing:-.02em}
+h3{font-size:1.04rem}
+p{color:var(--muted)}
+button,select,input,textarea,a{font:inherit;color:inherit;border-radius:7px;max-width:100%;min-height:44px;padding:9px 12px;background:var(--paper);border:1px solid var(--line)}
+button,a,summary,select,label:has([type=checkbox]){cursor:pointer}
+button,a{font-weight:600;font-size:.93rem;color:var(--green);transition:background-color .15s}
+a{display:inline-block}
+button.primary{background:var(--green);color:var(--on);border-color:var(--green)}
+.plain,nav button{background:transparent;border-color:transparent}
+button:disabled{opacity:.6;cursor:default}
+@media(hover:hover){button:enabled:hover,a:hover{background:var(--soft);color:var(--ink)}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:1px solid var(--line)}
+nav button{border-radius:0;color:var(--muted);border-bottom:3px solid transparent}
+nav [aria-current]{border-color:var(--green);color:var(--green);background:var(--soft)}
+#status{margin:12px 0;color:var(--green);font-weight:600}
+.grid,.stack{display:grid;gap:16px;align-items:start}
+section,dialog{border-radius:12px;padding:clamp(14px,2vw,24px);color:inherit}
+section,details{margin-bottom:16px}
+.row{padding:14px 0;border-top:1px solid var(--line)}
+.row:last-child{padding-bottom:0}
+.row p{margin:4px 0}
+.empty{padding:24px 0;margin:15px 0;border-block:1px dashed var(--line)}
+.warn{color:var(--warn)}
+summary,label{min-height:44px;font-weight:550}
+summary:before{content:'＋';color:var(--green)}
+details[open]>summary:before{content:'−'}
+input:not([type=checkbox]),textarea,.field select{width:100%;font-weight:400}
+input[type=checkbox]{margin:0;width:21px;height:21px;min-height:0;flex:none;accent-color:var(--green)}
+label:has(input[type=checkbox]){flex-wrap:nowrap}
+textarea{resize:vertical;min-height:110px}
+dialog{width:min(550px,94%);max-height:90dvh}
+dialog::backdrop{background:#0a241e80}
+footer{padding:20px 0 40px;border-top:1px solid var(--line);margin-top:26px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;table-layout:fixed}
+th,td{text-align:left;vertical-align:top;padding:9px;border:1px solid var(--line);white-space:pre-wrap}
+th{background:var(--soft)}
+@media(min-width:740px){.grid{grid-template-columns:1fr 1fr}nav{display:flex}nav button{padding:14px 22px}}
+@media screen and (max-width:739px){table,tbody,tr,td{display:block}thead{position:absolute;clip-path:inset(100%)}td:before{content:attr(data-label);display:block;font-weight:bold}tr{margin-bottom:16px}}
+@page{size:A4 landscape;margin:12mm}
+@media print{body{background:white;color:black;font:10pt sans-serif}header,nav,button,.controls,#status,.no-print{display:none}main{width:100%}section{padding:0;border:0}tr{break-inside:avoid}table{font-size:9pt}p,footer,.warn{color:black}h1{font-size:18pt}}
+article+article{border-top:1px solid var(--line);padding-top:16px}
+article details{margin-top:4px}
+@media screen and (max-width:739px){
+  thead{width:1px;height:1px;overflow:hidden}
+  article .actions button{width:100%}
+  .controls{font-size:1rem}
+}
